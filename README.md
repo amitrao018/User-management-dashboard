@@ -1,16 +1,107 @@
-# React + Vite
+User Management Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + Vite web application to manage users, allowing you to view, add, edit, and delete user details with search and pagination.
 
-Currently, two official plugins are available:
+Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+View users: First Name, Last Name, Email, Department
 
-## React Compiler
+Add new users via a modal form
 
-The React Compiler is not enabled on this template. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Edit existing users in a modal form
 
-## Expanding the ESLint configuration
+Delete users with confirmation
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Search users by name, email, or department
+
+Pagination with options for 10, 25, 50, or 100 users per page
+
+Responsive design for desktop and mobile
+
+Displays "No such entries exist" when no users match the search
+
+Tech Stack
+
+Frontend: React + Vite, JavaScript, HTML, CSS
+
+API: JSONPlaceholder
+
+State Management: React useState and useEffect hooks
+
+HTTP Requests: Fetch API
+
+Project Structure
+src/
+│
+├─ components/
+│   ├─ UserTable.jsx      # Table displaying users
+│   ├─ UserForm.jsx       # Add/Edit user modal form
+│   ├─ SearchBar.jsx      # Search input
+│   └─ Pagination.jsx     # Pagination component
+│
+├─ pages/
+│   └─ Dashboard.jsx      # Main dashboard page
+│
+├─ index.css              # Global styles
+└─ main.jsx               # Vite entry point
+
+Setup Instructions (Vite)
+
+Clone the repository
+
+git clone <your-repo-url>
+cd <repo-folder>
+
+
+
+Install dependencies
+npm install
+Run the development server
+npm run dev
+Open your browser at the URL shown in the terminal (usually http://localhost:5173)
+
+Build for production (optional):
+
+npm run build
+
+Usage
+
+Click "Add User" to open the modal and add a new user.
+
+Click "Edit" on any row to modify user details.
+
+Click "Delete" to remove a user (confirmation required).
+
+Use the search bar to filter users by first name, last name, email, or department.
+
+Change users per page using the pagination dropdown.
+
+Notes & Assumptions
+
+JSONPlaceholder API does not persist changes; all operations are simulated client-side.
+
+User IDs are reindexed automatically after deletion.
+
+Names are stored as firstName and lastName to prevent display issues.
+
+Challenges Faced
+
+Correctly handling multi-word names without overlapping fields.
+
+Updating user IDs dynamically after deletion.
+
+Implementing a reusable Add/Edit modal form.
+
+Combining search and pagination functionality seamlessly.
+
+Future Improvements
+
+Connect to a real backend for persistent storage.
+
+Add sorting by table columns.
+
+Inline editing in the table.
+
+Add profile pictures for users.
+
+Smooth animations for modal open/close.
