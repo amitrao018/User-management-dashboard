@@ -1,0 +1,14 @@
+const SearchBar = ({ searchTerm, onSearch }) => {
+  return (
+    <input
+      type="text"
+      placeholder="Search by name, email, or department"
+      value={searchTerm}
+      onChange={(e) => onSearch(e.target.value)}
+      style={{ width: "100%", padding: "8px", margin: "10px 0" }}
+    />
+  );
+};
+
+export default SearchBar;
+
